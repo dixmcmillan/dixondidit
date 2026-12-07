@@ -1,0 +1,309 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>dixondidit design reference: Calling Card</title><style>body{background:#000;margin:16px}</style><style>
+.shell{font-family:var(--font-sans,system-ui,-apple-system,sans-serif);color:var(--foreground,#fff);font-size:14px;line-height:1.45}
+.shell *{box-sizing:border-box}
+.shell-intro{margin:0 0 10px;max-width:68ch}
+.shell-intro p{margin:0 0 6px}
+.shell-muted{color:var(--muted-foreground,#9a9a9a)}
+.controls{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 18px}
+.controls .group{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.controls .lbl{color:var(--muted-foreground,#9a9a9a);font-size:12px;margin-right:4px}
+.controls button{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--border,#333);background:transparent;color:inherit;border-radius:var(--radius,6px);cursor:pointer}
+.controls button[aria-pressed="true"]{background:var(--foreground,#fff);color:var(--background,#000);border-color:var(--foreground,#fff)}
+.dir{margin:0 0 30px}
+.dir-head{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:0 0 8px;padding-top:10px;border-top:1px solid var(--border,#333)}
+.dir-letter{font-weight:700;font-size:20px}
+.dir-name{font-weight:600;font-size:15px}
+.dir-why{color:var(--muted-foreground,#9a9a9a)}
+.pg{margin:0 0 14px}
+.pg-label{font-size:12px;color:var(--muted-foreground,#9a9a9a);margin:0 0 4px;white-space:pre}
+.frame{container-type:inline-size;container-name:frame;border:1px solid var(--border,#333);overflow-x:auto}
+.shell[data-width="phone"] .frame{max-width:377px}
+</style></head><body><div class="shell" id="shell"><section class="dir" data-dir="l"><style>.m-l {
+  --bg: #0f1326;
+  --surface: #181d38;
+  --line: #262c50;
+  --text: #eef0fa;
+  --soft: #a2a9c9;
+  --coral: #ff7a5c;
+  --teal: #5eead4;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  padding: 28px 48px 40px;
+}
+.m-l *, .m-l *::before, .m-l *::after { box-sizing: border-box; }
+.m-l a { color: inherit; text-decoration: none; }
+.m-l h1, .m-l h2, .m-l h3, .m-l p, .m-l ul, .m-l ol, .m-l figure { margin: 0; padding: 0; }
+.m-l ul, .m-l ol { list-style: none; }
+
+.m-l .wrap { max-width: 640px; margin: 0 auto; }
+
+.m-l .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.m-l .mark { font-weight: 700; font-size: 18px; letter-spacing: -0.01em; }
+.m-l .mark span { color: var(--coral); }
+.m-l .nav ul { display: flex; gap: 22px; font-size: 15px; color: var(--soft); }
+.m-l .nav .cta { color: var(--text); }
+
+.m-l .card { padding-top: 72px; }
+.m-l .who { display: flex; align-items: center; gap: 20px; }
+.m-l .avatar { flex: none; width: 76px; height: 76px; display: block; }
+.m-l .avatar-sm { width: 44px; height: 44px; }
+.m-l .who h1 { font-size: 34px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; }
+.m-l .who p { color: var(--soft); font-size: 17px; margin-top: 4px; }
+.m-l .lede { font-size: 20px; line-height: 1.55; margin-top: 28px; max-width: 34em; }
+.m-l .lede .soft { color: var(--soft); }
+
+.m-l .now { background: var(--surface); border-radius: 18px; padding: 20px 24px; margin-top: 28px; }
+.m-l .now-label { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); }
+.m-l .now p { margin-top: 6px; }
+.m-l .now strong { font-weight: 650; }
+.m-l .more { display: inline-block; margin-top: 10px; font-size: 15px; color: var(--coral); font-weight: 600; }
+
+.m-l .reach { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 24px; margin-top: 28px; font-size: 16px; }
+.m-l .email { background: var(--coral); color: #1a0f0b; font-weight: 650; padding: 10px 20px; border-radius: 999px; }
+.m-l .reach .plain { color: var(--soft); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+
+.m-l .sec { padding-top: 88px; }
+.m-l .sec-title { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+
+.m-l .stream { margin-top: 28px; position: relative; }
+.m-l .stream li { position: relative; padding: 0 0 32px 30px; }
+.m-l .stream li::before { content: ""; position: absolute; left: 4px; top: 12px; bottom: -10px; width: 2px; background: var(--line); border-radius: 2px; }
+.m-l .stream li:last-child::before { display: none; }
+.m-l .stream li::after { content: ""; position: absolute; left: 0; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--teal); }
+.m-l .when { font-size: 13px; color: var(--soft); }
+.m-l .stream h3 { font-size: 19px; font-weight: 650; line-height: 1.35; margin-top: 2px; }
+.m-l .stream h3 a:hover { color: var(--coral); }
+.m-l .stream p { color: var(--soft); margin-top: 4px; font-size: 16px; }
+.m-l .all { display: flex; gap: 28px; font-size: 15px; font-weight: 600; color: var(--coral); }
+
+.m-l .foot { padding-top: 88px; }
+.m-l .hello { border-top: 1px solid var(--line); padding-top: 40px; }
+.m-l .hello p { color: var(--soft); }
+.m-l .hello .big { display: inline-block; font-size: 24px; font-weight: 650; color: var(--coral); margin-top: 6px; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.m-l .small { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 28px; font-size: 14px; color: var(--soft); }
+
+.m-l .back { display: inline-block; margin-top: 56px; font-size: 15px; color: var(--soft); }
+.m-l .head { margin-top: 18px; }
+.m-l .meta { font-size: 14px; color: var(--soft); }
+.m-l .head h1 { font-size: 42px; line-height: 1.1; font-weight: 750; letter-spacing: -0.025em; margin-top: 6px; }
+.m-l .head .lede { margin-top: 14px; }
+.m-l .shot { margin-top: 40px; background: var(--surface); border-radius: 18px; padding: 16px; }
+.m-l .shot svg { display: block; width: 100%; height: auto; }
+.m-l .body { max-width: 34em; }
+.m-l .body h2 { font-size: 20px; font-weight: 700; margin-top: 52px; letter-spacing: -0.01em; }
+.m-l .body h2 + p, .m-l .body h2 + ul { margin-top: 10px; }
+.m-l .body p + p { margin-top: 18px; }
+.m-l .body .first { margin-top: 44px; }
+.m-l .list li { position: relative; padding-left: 22px; margin-top: 10px; }
+.m-l .list li::before { content: ""; position: absolute; left: 2px; top: 11px; width: 8px; height: 8px; border-radius: 50%; background: var(--coral); }
+.m-l .list b { font-weight: 650; }
+.m-l .credit { margin-top: 40px; font-size: 14px; color: var(--soft); }
+.m-l .links { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 40px; font-size: 16px; font-weight: 600; }
+.m-l .links a { color: var(--coral); }
+.m-l .links .quiet { color: var(--soft); font-weight: 500; }
+.m-l .nudge { margin-top: 72px; background: var(--surface); border-radius: 18px; padding: 24px; display: flex; align-items: center; gap: 18px; }
+.m-l .nudge p { color: var(--soft); font-size: 16px; }
+.m-l .nudge a { color: var(--coral); font-weight: 650; overflow-wrap: anywhere; }@container frame (max-width: 560px) {
+  .m-l { padding: 20px 16px 32px; font-size: 16px; }
+  .m-l .nav ul { gap: 16px; }
+  .m-l .card { padding-top: 48px; }
+  .m-l .who { gap: 16px; }
+  .m-l .avatar { width: 60px; height: 60px; }
+  .m-l .avatar-sm { width: 40px; height: 40px; }
+  .m-l .who h1 { font-size: 28px; }
+  .m-l .lede { font-size: 18px; margin-top: 22px; }
+  .m-l .now { padding: 18px 18px; border-radius: 16px; }
+  .m-l .sec, .m-l .foot { padding-top: 64px; }
+  .m-l .back { margin-top: 40px; }
+  .m-l .head h1 { font-size: 34px; }
+  .m-l .shot { padding: 10px; border-radius: 14px; margin-top: 32px; }
+  .m-l .nudge { flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 56px; padding: 20px; }
+  .m-l .hello .big { font-size: 21px; }
+}
+</style>
+<div class="dir-head"><span class="dir-letter">L</span><span class="dir-name">Calling Card</span><span class="dir-why">A compact profile card, then one quiet stream of what is new.</span></div>
+<div class="pg" data-page="home"><div class="pg-label">L  Home  /</div><div class="frame"><div class="m-l"><div class="wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="mark" href="#">dixon<span>did</span>it</a>
+    <ul>
+      <li><a href="#">Projects</a></li>
+      <li><a href="#">Writing</a></li>
+      <li><a href="#">About</a></li>
+      <li><a class="cta" href="#">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="card" aria-label="About Dixon">
+    <div class="who">
+      <svg class="avatar" viewBox="0 0 80 80" role="img" aria-label="Dixon monogram">
+        <circle cx="40" cy="40" r="40" fill="#ff7a5c"/>
+        <text x="40" y="53" text-anchor="middle" font-family="system-ui, sans-serif" font-size="38" font-weight="700" fill="#0f1326">D</text>
+      </svg>
+      <div>
+        <h1>Hi, I'm Dixon.</h1>
+        <p>I build small, useful things.</p>
+      </div>
+    </div>
+
+    <p class="lede">I also run a training business. <span class="soft">This is where the side projects live.</span></p>
+
+    <div class="now">
+      <div class="now-label">Now</div>
+      <p>Building <strong>markclip</strong>, a lightweight macOS video editor for marking up training videos.</p>
+      <a class="more" href="#">Read about markclip</a>
+    </div>
+
+    <div class="reach">
+      <a class="email" href="#">Email me</a>
+      <a class="plain" href="#">GitHub</a>
+      <a class="plain" href="#">LinkedIn</a>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="l-lately">
+    <h2 class="sec-title" id="l-lately">Lately</h2>
+    <ol class="stream">
+      <li>
+        <div class="when">Dec 7, 2026 · Writing</div>
+        <h3><a href="#">Why this site exists</a></h3>
+        <p>Where the small things worth sharing get a proper page.</p>
+      </li>
+      <li>
+        <div class="when">Ongoing · Project</div>
+        <h3><a href="#">dixondidit.com</a></h3>
+        <p>This site. Astro on Cloudflare Workers, built in the open.</p>
+      </li>
+      <li>
+        <div class="when">Ongoing · Project</div>
+        <h3><a href="#">Agent workflows</a></h3>
+        <p>How I run coding agents across my projects. Write-up coming.</p>
+      </li>
+    </ol>
+    <div class="all">
+      <a href="#">All projects</a>
+      <a href="#">All writing</a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="hello">
+      <p>Building something similar, or want to say hello?</p>
+      <a class="big" href="#">dixon@dixondidit.com</a>
+      <div class="small">
+        <a href="#">GitHub</a>
+        <a href="#">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+</div>
+</div></div></div>
+<div class="pg" data-page="project"><div class="pg-label">L  Project  /projects/markclip</div><div class="frame"><div class="m-l"><div class="wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="mark" href="#">dixon<span>did</span>it</a>
+    <ul>
+      <li><a href="#">Projects</a></li>
+      <li><a href="#">Writing</a></li>
+      <li><a href="#">About</a></li>
+      <li><a class="cta" href="#">Contact</a></li>
+    </ul>
+  </nav>
+
+  <a class="back" href="#">&larr; All projects</a>
+
+  <header class="head">
+    <div class="meta">Active · Swift · macOS · GPL-3.0</div>
+    <h1>markclip</h1>
+    <p class="lede">A lightweight macOS video editor for marking up training videos. Pause on a frame, draw on it, and the drawing becomes a timed clip.</p>
+  </header>
+
+  <figure class="shot">
+    <svg viewBox="0 0 600 380" role="img" aria-label="A paused video frame with a hand-drawn circle and arrow, above a timeline with one highlighted clip">
+      <rect x="0" y="0" width="600" height="320" rx="12" fill="#0b0e1d"/>
+      <rect x="0" y="230" width="600" height="90" fill="#141936"/>
+      <path d="M0 230 L600 230" stroke="#262c50" stroke-width="2"/>
+      <circle cx="300" cy="118" r="20" fill="#3a4170"/>
+      <path d="M300 140 L300 200 M300 156 L268 182 M300 156 L334 170 M300 200 L280 236 M300 200 L322 234" stroke="#3a4170" stroke-width="12" stroke-linecap="round" fill="none"/>
+      <path d="M248 92 C236 140 252 214 300 222 C352 230 376 168 364 120 C354 82 318 62 284 68 C262 72 250 82 244 98" stroke="#ff7a5c" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <path d="M498 76 C470 92 440 112 392 134" stroke="#ff7a5c" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <path d="M404 116 L388 136 L414 142" stroke="#ff7a5c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <rect x="0" y="344" width="600" height="24" rx="8" fill="#0b0e1d"/>
+      <rect x="236" y="344" width="132" height="24" rx="8" fill="#ff7a5c"/>
+      <rect x="236" y="336" width="3" height="40" rx="1.5" fill="#eef0fa"/>
+    </svg>
+  </figure>
+
+  <div class="body">
+    <h2>Why I built it</h2>
+    <p>I mark up training videos, and I wanted a small editor built around that one job instead of a full Premiere or Resolve.</p>
+
+    <h2>What it does</h2>
+    <ul class="list">
+      <li><b>Pause and annotate.</b> Draw arrows, shapes, and text on the current frame and it becomes a timed clip.</li>
+      <li><b>Drawings animate in and out:</b> draw-on, pop, slide, wipe, fade.</li>
+      <li><b>Overlay</b> clips and still images with transparency.</li>
+      <li><b>Move, scale, rotate, and keyframe</b> anything on the preview.</li>
+    </ul>
+
+    <h2>Where it's headed</h2>
+    <p>Its own name, icon, and a regular Dock app. For now it is built and run locally; there is no public download.</p>
+
+    <p class="credit">Started from the Studio editor in macshot by sw33tLie. GPL-3.0.</p>
+
+    <div class="links">
+      <a href="#">github.com/dixmcmillan/markclip</a>
+      <a class="quiet" href="#">All projects</a>
+    </div>
+  </div>
+
+  <aside class="nudge">
+    <svg class="avatar avatar-sm" viewBox="0 0 80 80" aria-hidden="true">
+      <circle cx="40" cy="40" r="40" fill="#ff7a5c"/>
+      <text x="40" y="53" text-anchor="middle" font-family="system-ui, sans-serif" font-size="38" font-weight="700" fill="#0f1326">D</text>
+    </svg>
+    <p>Marking up video too, or curious how it works? Email me at <a href="#">dixon@dixondidit.com</a></p>
+  </aside>
+</div>
+</div></div></div>
+<div class="pg" data-page="post"><div class="pg-label">L  Post  /writing/why-this-site-exists</div><div class="frame"><div class="m-l"><div class="wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="mark" href="#">dixon<span>did</span>it</a>
+    <ul>
+      <li><a href="#">Projects</a></li>
+      <li><a href="#">Writing</a></li>
+      <li><a href="#">About</a></li>
+      <li><a class="cta" href="#">Contact</a></li>
+    </ul>
+  </nav>
+
+  <a class="back" href="#">&larr; All writing</a>
+
+  <header class="head">
+    <div class="meta">Dec 7, 2026</div>
+    <h1>Why this site exists</h1>
+  </header>
+
+  <div class="body">
+    <p class="lede">I build a lot of small things, and most of them never get written down. This site is where the ones worth sharing get a proper page.</p>
+    <p class="first">Each project page says what the thing does, why I built it, and where the code lives. Posts are shorter notes on what I learned along the way.</p>
+    <p>It is separate from my training business. Think of this as the workshop.</p>
+    <p>If something here is useful to you, or you are building something similar, email me.</p>
+
+    <div class="links">
+      <a href="#">dixon@dixondidit.com</a>
+      <a class="quiet" href="#">All writing</a>
+    </div>
+  </div>
+
+  <aside class="nudge">
+    <svg class="avatar avatar-sm" viewBox="0 0 80 80" aria-hidden="true">
+      <circle cx="40" cy="40" r="40" fill="#ff7a5c"/>
+      <text x="40" y="53" text-anchor="middle" font-family="system-ui, sans-serif" font-size="38" font-weight="700" fill="#0f1326">D</text>
+    </svg>
+    <p>Written by Dixon McMillan, who builds small, useful things. <a href="#">More about me</a></p>
+  </aside>
+</div>
+</div></div></div>
+</section></div></body></html>
