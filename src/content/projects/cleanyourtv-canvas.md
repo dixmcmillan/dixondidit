@@ -1,6 +1,6 @@
 ---
 title: CleanYourTV on a Hisense CanvasTV
-summary: A CleanYourTV profile for the Hisense CanvasTV, with a fix for its Art button that I still need to test.
+summary: A CleanYourTV profile for the US Hisense CanvasTV S7N, with an Art button fix I still need to test.
 status: paused
 started: 2026-10-25
 repo: https://github.com/dixmcmillan/cleanyourtv/tree/hisense-canvas-hengshan/examples/hisense-canvas-hengshan
@@ -14,7 +14,7 @@ draft: true
 
 ## What I added
 
-A profile for the Hisense CanvasTV, Hisense's art TV. I started from the profile for the Hisense U75, which runs the same board and firmware, and checked the CanvasTV package by package.
+A profile for the US Hisense CanvasTV S7N, Hisense's art TV running Google TV. I started from the profile for the Hisense U75, which runs the same board and firmware, and checked the CanvasTV package by package.
 
 The Art button took the most work. I traced it through the system log: the remote sends keycode 708, a Hisense service catches it and hands it to the stock launcher, and the launcher opens Art Mode. CleanYourTV disables that launcher, so the Art button would go dead. The profile maps 708 straight to the Art Mode app instead.
 
