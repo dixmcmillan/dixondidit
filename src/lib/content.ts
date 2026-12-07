@@ -62,11 +62,13 @@ export function postItem(post: Post, mixed = false): StreamItem {
   };
 }
 
-// Home "Lately": up to 2 posts and 3 current projects, newest first.
+// Home "Lately": up to 2 posts and 2 more active projects, newest first. The Now
+// project is left out, so home shows at most 3 projects in all.
 // A project sorts by its start date, a post by its publish date.
 export async function getLately() {
   const posts = (await getPosts()).slice(0, 2);
-  const projects = (await getProjects()).filter((p) => p.data.status === "active").slice(0, 3);
+  const now = await getNowProject();
+  const projects = (await getProjects()).filter((p) => p.data.status === "active" && p.id !== now?.id).slice(0, 2);
   return [
     ...posts.map((post) => ({ at: post.data.date, item: postItem(post, true) })),
     ...projects.map((project) => ({ at: project.data.started, item: projectItem(project, true) })),
