@@ -4,6 +4,21 @@ Dixon's showcase: the projects and ideas I'm working on, written up so people
 can find them, follow along, and get in touch. Separate from the training
 business at trainwithdixon.
 
+## Develop
+
+Node 24 (see `.nvmrc`).
+
+```sh
+npm install
+npm run dev      # local dev server at http://localhost:4321
+npm run build    # astro check, then static build into dist/
+npm run preview  # build, then serve dist/ through wrangler dev
+npm run deploy   # build, then wrangler deploy to the *.workers.dev preview
+```
+
+Deploying needs `npx wrangler login` once. The Worker only serves the static
+`dist/` output; there is no server code.
+
 ## Game plan
 
 1. **Scaffold.** Static Astro site on Cloudflare Workers (static assets, no
