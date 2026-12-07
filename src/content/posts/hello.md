@@ -7,7 +7,7 @@ project: dixondidit
 draft: true
 ---
 
-I'm Dixon. I'm a personal trainer, and I build software on the side, mostly tools for problems I run into myself. One is Markclip, a video editor for marking up training videos.
+I'm Dixon. I'm a personal trainer, and I build software on the side, mostly tools for problems I run into myself: a video editor for marking up training videos, a homelab I can rebuild from a repo, and the setup I use to hand work to coding agents.
 
 Most of that work has lived in repos nobody looks at. I'm bad at telling people what I'm working on, so this site does it for me. Each project gets a page that says what it does, why I built it, and where the code lives. Posts like this one are shorter notes on what I learn along the way.
 
