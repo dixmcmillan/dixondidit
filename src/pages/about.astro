@@ -1,0 +1,47 @@
+---
+import Base from "../layouts/Base.astro";
+import Avatar from "../components/Avatar.astro";
+import Reach from "../components/Reach.astro";
+import { getProjects } from "../lib/content";
+import { site } from "../site";
+
+const active = (await getProjects()).filter((p) => p.data.status === "active");
+---
+
+<Base title="About" description="Who Dixon McMillan is, what he is working on now, and how to reach him.">
+  <section class="card" aria-label="About Dixon">
+    <div class="who">
+      <Avatar />
+      <div>
+        <h1>{site.name}</h1>
+        <p>{site.tagline}</p>
+      </div>
+    </div>
+
+    <div class="body prose intro">
+      <p>I build small, useful things. Simple beats clever.</p>
+      <p>I also run a training business. This site is separate from it: think of it as the workshop, where the side projects get written up.</p>
+    </div>
+
+    <div class="now">
+      <div class="now-label">Now</div>
+      {
+        active.length > 0 ? (
+          <ul>
+            {active.map((p) => (
+              <li>
+                <p>
+                  <a href={`/projects/${p.id}/`}><strong>{p.data.title}</strong></a>. {p.data.summary}
+                </p>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>Between projects.</p>
+        )
+      }
+    </div>
+
+    <Reach />
+  </section>
+</Base>

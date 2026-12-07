@@ -1,0 +1,15 @@
+---
+import Base from "../../layouts/Base.astro";
+import Stream from "../../components/Stream.astro";
+import { getProjects, projectItem } from "../../lib/content";
+
+const projects = await getProjects();
+---
+
+<Base title="Projects" description="Everything Dixon McMillan is building or has built.">
+  <h1 class="page-title">Projects</h1>
+  <p class="lede">Things I am building or have built, newest first.</p>
+  <section aria-label="All projects">
+    <Stream items={projects.map((p) => projectItem(p))} empty="No projects yet." />
+  </section>
+</Base>

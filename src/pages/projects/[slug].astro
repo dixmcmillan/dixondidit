@@ -1,0 +1,47 @@
+---
+import type { InferGetStaticPropsType } from "astro";
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Avatar from "../../components/Avatar.astro";
+import { getProjects, statusLabel } from "../../lib/content";
+import { site } from "../../site";
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { project } = Astro.props;
+const { title, summary, status, tags, repo, live, draft } = project.data;
+const { Content } = await render(project);
+const meta = [statusLabel(status), ...tags].join(" · ");
+---
+
+<Base title={title} description={summary}>
+  <a class="back" href="/projects/">&larr; All projects</a>
+
+  <header class="head">
+    <div class="meta">
+      {meta}
+      {draft && <span class="draft-tag"> · Draft</span>}
+    </div>
+    <h1>{title}</h1>
+    <p class="lede">{summary}</p>
+  </header>
+
+  <div class="body">
+    <div class="prose"><Content /></div>
+
+    <div class="links">
+      {repo && <a href={repo}>{repo.replace(/^https?:\/\//, "")}</a>}
+      {live && <a href={live}>{live.replace(/^https?:\/\//, "")}</a>}
+      <a class="quiet" href="/projects/">All projects</a>
+    </div>
+  </div>
+
+  <aside class="nudge">
+    <Avatar small />
+    <p>Curious how it works, or building something similar? Email me at <a href={`mailto:${site.email}`}>{site.email}</a></p>
+  </aside>
+</Base>

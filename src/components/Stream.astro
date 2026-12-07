@@ -1,0 +1,31 @@
+---
+// Timeline list of projects and posts. Build rows with projectItem and postItem from src/lib/content.ts.
+import type { StreamItem } from "../lib/content";
+
+interface Props {
+  items: StreamItem[];
+  empty: string;
+}
+const { items, empty } = Astro.props;
+---
+
+{
+  items.length > 0 ? (
+    <ol class="stream">
+      {items.map((item) => (
+        <li>
+          <div class="when">
+            {item.when}
+            {item.draft && <span class="draft-tag"> · Draft</span>}
+          </div>
+          <h3>
+            <a href={item.href}>{item.title}</a>
+          </h3>
+          <p>{item.summary}</p>
+        </li>
+      ))}
+    </ol>
+  ) : (
+    <p class="empty">{empty}</p>
+  )
+}

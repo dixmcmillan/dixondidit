@@ -1,16 +1,59 @@
 ---
-import "../styles/global.css";
+import Base from "../layouts/Base.astro";
+import Avatar from "../components/Avatar.astro";
+import Reach from "../components/Reach.astro";
+import Stream from "../components/Stream.astro";
+import { getLately, getNowProject } from "../lib/content";
+import { site } from "../site";
+
+const now = await getNowProject();
+const lately = await getLately();
 ---
 
-<html lang="en" class="bg-black text-white">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>dixondidit</title>
-    <meta name="description" content="Projects and ideas Dixon is working on." />
-  </head>
-  <body class="mx-auto max-w-2xl p-6 font-mono text-sm">
-    <h1 class="text-base font-bold">dixondidit</h1>
-    <p class="mt-2 text-neutral-400">Projects and ideas, written up. Coming soon.</p>
-  </body>
-</html>
+<Base description="Dixon McMillan builds small, useful things. Projects, writing, and how to get in touch.">
+  <section class="card" aria-label="About Dixon">
+    <div class="who">
+      <Avatar />
+      <div>
+        <h1>Hi, I'm Dixon.</h1>
+        <p>{site.tagline}</p>
+      </div>
+    </div>
+
+    <p class="lede">I also run a training business. <span class="soft">This is where the side projects live.</span></p>
+
+    {
+      now && (
+        <div class="now">
+          <div class="now-label">Now</div>
+          <p>
+            Building <strong>{now.data.title}</strong>. {now.data.summary}
+          </p>
+          <a class="more" href={`/projects/${now.id}/`}>Read about {now.data.title}</a>
+        </div>
+      )
+    }
+
+    <Reach />
+  </section>
+
+  <section class="sec" aria-labelledby="lately">
+    <h2 class="sec-title" id="lately">Lately</h2>
+    <Stream items={lately} empty="Nothing posted yet." />
+    <div class="all">
+      <a href="/projects/">All projects</a>
+      <a href="/writing/">All writing</a>
+    </div>
+  </section>
+
+  <footer class="foot" id="contact">
+    <div class="hello">
+      <p>Building something similar, or want to say hello?</p>
+      <a class="big" href={`mailto:${site.email}`}>{site.email}</a>
+      <div class="small">
+        <a href={site.github}>GitHub</a>
+        {site.linkedin && <a href={site.linkedin}>LinkedIn</a>}
+      </div>
+    </div>
+  </footer>
+</Base>
