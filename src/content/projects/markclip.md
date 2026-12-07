@@ -17,7 +17,7 @@ Markclip started as a fork of [macshot](https://github.com/sw33tLie/macshot), an
 ## What it does
 
 - **Pause and annotate.** Draw over the current frame with arrows, shapes, text, and numbered markers. The drawing becomes a timed clip, with an optional freeze-frame hold.
-- **Animated entrances and exits.** Lines and arrows can draw themselves on. Anything can pop, slide, wipe, or fade.
+- **Animated entrances and exits.** Lines and arrows can draw themselves on. Annotations can pop, slide, wipe, or fade.
 - **Overlays.** Motion graphics with transparency (ProRes 4444 or HEVC with alpha) and still images sit on top of the video.
 - **Keyframes.** Move, scale, rotate, and fade drawings and overlays over time, with easing.
 - **One-key export.** Presets cover a local archive copy, an upload to Cloudflare Stream, and GIF loops for Cloudflare Images. ⌘S runs the last preset you used.

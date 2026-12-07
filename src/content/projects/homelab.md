@@ -9,7 +9,7 @@ draft: true
 
 ## Why I built it
 
-I wanted my photos, documents, and home automation on hardware I own, and I wanted to be able to rebuild all of it from a repo when something breaks.
+I wanted my photos, documents, and home automation on hardware I own, and I wanted to be able to rebuild all of it from a repo when something breaks. In July 2026 I started managing it from Git.
 
 ## What runs on it
 
@@ -26,8 +26,8 @@ One Proxmox server, split into virtual machines by how sensitive the data is:
 ## How I run it
 
 - **The repo is the source of truth.** One YAML inventory describes every machine and service. Ansible applies it, and Docker Compose and systemd timers run the services.
-- **Changes go through pull requests.** CI checks every change. Live changes only apply from an up-to-date `main`, and anything else gets a dry run.
-- **Nothing is public.** I reach everything over Tailscale.
+- **Changes go through pull requests.** CI checks every change. I apply live changes from a clean, up-to-date `main`, and I can preview them from a branch first.
+- **Nothing is meant to be public.** I use Tailscale for remote access, and no service is intentionally public-facing.
 - **Backups get tested.** restic backs up the apps, and restore tests run against a separate copy.
 - **Decisions get written down.** Each architecture decision is a short numbered record, 27 of them so far.
 

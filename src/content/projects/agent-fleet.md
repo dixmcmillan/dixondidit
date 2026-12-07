@@ -19,7 +19,7 @@ I hand most of my coding to agents: Claude Code and Codex, driven through [T3 Co
 - **Another model reviews it.** A reviewer from a different model family checks the change. Riskier changes get a council of two.
 - **I make two calls.** Is the issue clear enough to start, and is the PR ready to merge. "Full send" lets an agent merge once every check passes. "Full stop" brings it to ready and leaves the merge to me.
 
-Ideas start in my reminders app. I tag the ones I want an agent to look at, and twice a day a job researches each one and replies with lettered options. I answer with one letter.
+Ideas start in my reminders app. I tag the ones I want an agent to look at, and twice a day a job picks them up and replies with lettered options. I answer with one letter.
 
 ## Credit
 

@@ -1,6 +1,6 @@
 ---
 title: CleanYourTV on a Hisense CanvasTV
-summary: A CleanYourTV profile that strips the bloat from a Hisense CanvasTV and keeps its Art button working.
+summary: A CleanYourTV profile for the Hisense CanvasTV, with a fix for its Art button that I still need to test.
 status: paused
 started: 2026-10-25
 repo: https://github.com/dixmcmillan/cleanyourtv/tree/hisense-canvas-hengshan/examples/hisense-canvas-hengshan
