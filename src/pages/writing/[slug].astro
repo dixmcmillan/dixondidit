@@ -18,7 +18,7 @@ const { Content } = await render(post);
 const project = await getRelatedProject(post);
 ---
 
-<Base title={title} description={summary}>
+<Base title={title} description={summary} published={date}>
   <a class="back" href="/writing/">&larr; All writing</a>
 
   <header class="head">
