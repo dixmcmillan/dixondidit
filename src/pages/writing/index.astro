@@ -1,0 +1,15 @@
+---
+import Base from "../../layouts/Base.astro";
+import Stream from "../../components/Stream.astro";
+import { getPosts, postItem } from "../../lib/content";
+
+const posts = await getPosts();
+---
+
+<Base title="Writing" description="Notes from Dixon McMillan on building small, useful things.">
+  <h1 class="page-title">Writing</h1>
+  <p class="lede">Shorter notes on what I learned along the way, newest first.</p>
+  <section aria-label="All writing">
+    <Stream items={posts.map((p) => postItem(p))} empty="No posts yet." />
+  </section>
+</Base>

@@ -1,0 +1,10 @@
+---
+// Email, GitHub, and LinkedIn links. LinkedIn shows only once site.linkedin is set.
+import { site } from "../site";
+---
+
+<div class="reach">
+  <a class="email" href={`mailto:${site.email}`}>Email me</a>
+  <a class="plain" href={site.github}>GitHub</a>
+  {site.linkedin && <a class="plain" href={site.linkedin}>LinkedIn</a>}
+</div>

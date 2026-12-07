@@ -1,0 +1,18 @@
+---
+// Dixon's coral "D" monogram. `small` is the 44px size used in page-end nudges.
+interface Props {
+  small?: boolean;
+}
+const { small = false } = Astro.props;
+---
+
+<svg
+  class:list={["avatar", { "avatar-sm": small }]}
+  viewBox="0 0 80 80"
+  role={small ? undefined : "img"}
+  aria-label={small ? undefined : "Dixon monogram"}
+  aria-hidden={small ? "true" : undefined}
+>
+  <circle cx="40" cy="40" r="40" fill="#ff7a5c"></circle>
+  <text x="40" y="53" text-anchor="middle" font-family="system-ui, sans-serif" font-size="38" font-weight="700" fill="#0f1326">D</text>
+</svg>

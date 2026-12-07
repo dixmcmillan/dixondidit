@@ -19,6 +19,14 @@ npm run deploy   # build, then wrangler deploy to the *.workers.dev preview
 Deploying needs `npx wrangler login` once. The Worker only serves the static
 `dist/` output; there is no server code.
 
+## Content
+
+Projects live in `src/content/projects/<slug>.md` and posts in
+`src/content/posts/<slug>.md`. The frontmatter schemas are in
+`src/content.config.ts`; a missing or unknown field fails the build. Set
+`draft: true` to see an entry in `npm run dev` while keeping it out of
+`npm run build`. Contact details live in `src/site.ts`.
+
 ## Game plan
 
 1. **Scaffold.** Static Astro site on Cloudflare Workers (static assets, no
