@@ -13,8 +13,7 @@ serving static assets. No database, no server code until a feature needs it.
   frontmatter. Pages stay dumb; schema and helpers hold the logic.
 - Design: match the picked mock, `docs/design/calling-card.html` (direction L
   from issue #2). Midnight indigo background, soft white text, coral as the
-  one accent, teal only on timeline markers. Dixon picked this over his
-  global true-black default for this site.
+  one accent, teal only on timeline markers.
 - Calm first: a stranger learns who Dixon is, the one thing he is building
   now, and how to reach him before anything else. Home holds at most 4
   sections, 3 projects, and 2 posts; the rest sits one click away.
